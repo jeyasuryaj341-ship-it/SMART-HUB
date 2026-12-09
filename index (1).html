@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090713" />
+  <title>SMART-HUB | Study Smart • Grow Strong</title>
+  <style>
+    :root{--bg:#090713;--panel:#121024;--panel2:#18132d;--purple:#782cff;--purple2:#a66bff;--text:#f7f3ff;--muted:#b9afd0;--line:#38245e;--pink:#ed4baf}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 75% 0%,#211044 0,transparent 36%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+    button,input{font:inherit} button{cursor:pointer}
+    .app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}
+    aside{padding:25px 18px;border-right:1px solid var(--line);background:#0b0916;display:flex;flex-direction:column;gap:24px}
+    .brand{text-align:center}.brand .cap{font-size:40px;color:var(--purple2)}.brand h2{margin:5px 0 0;font-size:25px;letter-spacing:.5px}.brand h2 span{color:var(--purple2)}.brand p{margin:4px 0;color:var(--muted);font-size:13px}
+    nav{display:grid;gap:8px}.nav-link{border:0;background:transparent;color:var(--muted);padding:13px 14px;border-radius:14px;text-align:left;font-weight:600}.nav-link:hover,.nav-link.active{background:linear-gradient(100deg,#5420b9,#291251);color:white}
+    .side-quote{margin-top:auto;padding:18px 8px;color:#d8c3ff;font-style:italic;line-height:1.65;text-align:center}
+    main{min-width:0}.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-bottom:1px solid #211834;background:#0c0917cc;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+    .search{width:min(470px,60%);background:#151126;border:1px solid var(--line);border-radius:30px;padding:12px 17px;color:white;outline:none}.search:focus{border-color:var(--purple2)}
+    .champ{font-size:14px;color:#e7dcff}.content{padding:26px;max-width:1600px;margin:auto}
+    .hero{min-height:300px;border:1px solid #4b2a83;border-radius:22px;padding:36px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(100deg,#100a20 5%,#1c1035dd 52%,#100a20dd),radial-gradient(circle at 82% 35%,#7b3ce966,transparent 35%)}
+    .hero:after{content:"✦  ✧  ✦";position:absolute;right:5%;top:18%;font-size:72px;color:#b28aff33;letter-spacing:16px;transform:rotate(-12deg)}
+    .hero-copy{position:relative;z-index:1;max-width:680px}.eyebrow{color:#cbb3ff;font-size:18px;margin:0 0 5px}.hero h1{font-size:clamp(42px,6vw,72px);line-height:1;margin:0;font-weight:900;letter-spacing:-2px}.hero h1 span{color:#963cff}.tagline{font-size:clamp(19px,2.5vw,29px);font-style:italic;color:#d1b9ff;margin:12px 0 22px}.hero-points{display:flex;flex-wrap:wrap;gap:22px;color:#eee5ff;margin-bottom:24px}.primary{border:0;border-radius:30px;padding:13px 24px;color:white;font-weight:750;background:linear-gradient(100deg,#6720e9,#a03bff);box-shadow:0 8px 28px #782cff55}.primary:hover{filter:brightness(1.13);transform:translateY(-1px)}
+    .grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:16px;margin-top:18px}.card{background:linear-gradient(145deg,#17122a,#100d1d);border:1px solid var(--line);border-radius:19px;padding:21px;min-width:0;scroll-margin-top:95px}.card h3{margin:0;font-size:20px}.sub{color:var(--muted);font-size:13px;margin:5px 0 17px}.card-head{display:flex;align-items:center;gap:12px;margin-bottom:5px}.card-icon{font-size:29px;color:var(--purple2)}
+    .tasks{display:grid;gap:12px}.task{display:flex;align-items:center;gap:10px;color:#eee8fb;font-size:14px}.task input{accent-color:#923fff;width:17px;height:17px}.task.done span{text-decoration:line-through;color:#8e83a7}
+    .timer{text-align:center}.time{font-size:clamp(46px,6vw,66px);font-weight:800;letter-spacing:2px;margin:13px 0}.timer-actions{display:flex;justify-content:center;gap:10px}.secondary{background:#21163c;border:1px solid #6840a2;color:white;border-radius:28px;padding:10px 19px}.secondary:hover{background:#38215f}
+    .goal-row{display:flex;justify-content:space-between;margin:22px 0 9px;font-weight:650}.track{height:13px;border-radius:20px;background:#2a2044;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#7731ed,#c05aff);border-radius:20px;transition:width .3s}
+    .encourage{color:#ffcf48;font-size:14px;margin-top:20px}.lower{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:16px;margin-top:16px}.progress-wrap{display:flex;align-items:center;gap:18px}.ring{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#a33fff 0deg,#3bd6c3 0deg,#302344 0deg);flex-shrink:0;position:relative}.ring:before{content:"";position:absolute;inset:11px;background:#151025;border-radius:50%}.ring strong{position:relative;font-size:24px}.stats{display:grid;gap:9px;font-size:13px;color:#ded5ef}.quote-card{display:flex;align-items:center;min-height:190px;background:radial-gradient(ellipse at 85% 100%,#5e2a9d88,transparent 55%),linear-gradient(135deg,#21133e,#130e23)}.quote-mark{font-size:48px;color:#b78cff;line-height:1}.quote-text{font-size:22px;font-style:italic;line-height:1.45;color:#eee4ff}.quicklinks{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.quicklinks a{color:#e6d9ff;text-decoration:none;text-align:center;padding:14px 8px;border:1px solid #4c3378;border-radius:13px;font-size:13px}.quicklinks a:hover{background:#2b1b4b}.quicklinks b{display:block;font-size:23px;margin-bottom:5px;color:#a66bff}
+    section{scroll-margin-top:95px}.planner-extra{margin-top:16px}.add-row{display:flex;gap:8px;margin-top:15px}.add-row input{flex:1;min-width:0;background:#0c0917;border:1px solid var(--line);border-radius:10px;padding:11px;color:white}.add-row button{border:0;background:#6720d8;color:white;border-radius:10px;padding:0 15px}
+    footer{text-align:center;color:#a99bbf;font-size:13px;padding:26px 10px 12px}
+    @media(max-width:1050px){.app{grid-template-columns:200px 1fr}.grid{grid-template-columns:1fr 1fr}.grid .card:first-child{grid-column:span 2}.lower{grid-template-columns:1fr 1fr}.quote-card{grid-column:span 2}}
+    @media(max-width:700px){.app{display:block}aside{padding:12px;position:sticky;top:0;z-index:8;border-right:0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:9px;text-align:left}.brand .cap{font-size:26px}.brand h2{font-size:18px}.brand p{display:none}.side-quote{display:none}nav{display:flex;overflow-x:auto;gap:5px}.nav-link{white-space:nowrap;padding:9px 12px;font-size:12px}.topbar{height:60px;padding:0 14px}.champ{font-size:12px}.content{padding:14px}.hero{padding:25px 20px;min-height:270px}.hero:after{right:-5%;top:7%;font-size:50px}.hero-points{gap:10px;font-size:13px}.grid,.lower{grid-template-columns:1fr}.grid .card:first-child,.quote-card{grid-column:auto}.card{padding:18px}.search{width:58%;font-size:13px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="cap">🎓</div><div><h2>SMART-<span>HUB</span></h2><p>Study Smart • Grow Strong</p></div></div>
+    <nav>
+      <button class="nav-link active" data-target="home">⌂ &nbsp; Home</button>
+      <button class="nav-link" data-target="planner">▦ &nbsp; Study Planner</button>
+      <button class="nav-link" data-target="timer">◷ &nbsp; Study Timer</button>
+      <button class="nav-link" data-target="goals">◎ &nbsp; Goals</button>
+      <button class="nav-link" data-target="progress">▥ &nbsp; Progress</button>
+      <button class="nav-link" data-target="resources">▤ &nbsp; Resources</button>
+    </nav>
+    <div class="side-quote">Dream Big…<br>Study Hard…<br>Achieve More… ✨</div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <input class="search" id="search" type="search" placeholder="⌕  Search your study tasks..." aria-label="Search tasks">
+      <div class="champ">👑 You're a Champion!</div>
+    </header>
+    <div class="content">
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow">Welcome to</p>
+          <h1>SMART-<span>HUB</span></h1>
+          <p class="tagline">Your Ultimate Study Partner</p>
+          <div class="hero-points"><span>⚡ Plan Better</span><span>▮ Study Smarter</span><span>🏆 Achieve Higher</span></div>
+          <button class="primary" onclick="document.getElementById('planner').scrollIntoView({behavior:'smooth'})">Let's Get Started&nbsp; →</button>
+        </div>
+      </section>
+
+      <div class="grid">
+        <section class="card" id="planner">
+          <div class="card-head"><div class="card-icon">▦</div><div><h3>Daily Study Planner</h3><div class="sub">Plan your study schedule for today</div></div></div>
+          <div class="tasks" id="taskList">
+            <label class="task"><input type="checkbox"><span>Physics – Revise key concepts</span></label>
+            <label class="task"><input type="checkbox"><span>Chemistry – Practice questions</span></label>
+            <label class="task"><input type="checkbox"><span>Biology – Read NCERT</span></label>
+            <label class="task"><input type="checkbox"><span>Mock test – Review mistakes</span></label>
+          </div>
+          <div class="add-row"><input id="newTask" placeholder="Add a study task..." maxlength="70"><button id="addTask">Add</button></div>
+        </section>
+        <section class="card timer" id="timer">
+          <div class="card-head" style="justify-content:center"><div class="card-icon">⏱</div><div><h3>Study Timer</h3><div class="sub">Focus for better results</div></div></div>
+          <div class="time" id="time">25:00</div>
+          <div class="timer-actions"><button class="primary" id="startTimer">Start ▶</button><button class="secondary" id="resetTimer">↻ Reset</button></div>
+          <p class="sub" id="timerStatus" aria-live="polite">25-minute focus session</p>
+        </section>
+        <section class="card" id="goals">
+          <div class="card-head"><div class="card-icon">◎</div><div><h3>Your Goals</h3><div class="sub">Stay focused on your dreams</div></div></div>
+          <div class="goal-row"><span>NEET preparation</span><span id="goalPercent">0%</span></div>
+          <div class="track"><div class="fill" id="goalFill"></div></div>
+          <div class="encourage">⭐ Small steps every day add up!</div>
+          <div class="add-row"><input id="goalInput" type="number" min="0" max="100" placeholder="Set progress %"><button id="setGoal">Update</button></div>
+        </section>
+      </div>
+
+      <div class="lower">
+        <section class="card" id="progress">
+          <div class="card-head"><div class="card-icon">▥</div><div><h3>Progress Tracker</h3><div class="sub">Your completed tasks</div></div></div>
+          <div class="progress-wrap"><div class="ring" id="progressRing"><strong id="progressPercent">0%</strong></div><div class="stats"><span>🟢 Completed: <b id="completed">0</b></span><span>🟣 Pending: <b id="pending">4</b></span><span>Total tasks: <b id="total">4</b></span></div></div>
+        </section>
+        <section class="card quote-card"><div><div class="quote-mark">“</div><div class="quote-text">A little progress each day adds up to big results.</div><p style="color:#c5a8ff;margin-bottom:0">— SMART-HUB</p></div></section>
+        <section class="card" id="resources">
+          <div class="card-head"><div class="card-icon">↗</div><div><h3>Quick Links</h3><div class="sub">Useful study resources</div></div></div>
+          <div class="quicklinks">
+            <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener"><b>▤</b>NCERT Books</a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener"><b>▶</b>Video Lessons</a>
+            <a href="https://nta.ac.in/" target="_blank" rel="noopener"><b>☑</b>NTA Updates</a>
+            <a href="https://www.google.com/search?q=calculator" target="_blank" rel="noopener"><b>▦</b>Calculator</a>
+          </div>
+        </section>
+      </div>
+      <footer>💜 Built for students &nbsp; | &nbsp; SMART-HUB 2026<br><span>Study Smart • Dream Big • Be a Champion ⭐</span></footer>
+    </div>
+  </main>
+</div>
+<script>
+  const taskList=document.getElementById('taskList');
+  function saveTasks(){
+    const tasks=[...taskList.querySelectorAll('.task')].map(task=>({
+      text:task.querySelector('span').textContent,
+      checked:task.querySelector('input[type="checkbox"]').checked
+    }));
+    localStorage.setItem('smartHubTasks',JSON.stringify(tasks));
+  }
+  function updateProgress(){
+    const boxes=[...taskList.querySelectorAll('input[type="checkbox"]')];
+    boxes.forEach(box=>box.closest('.task').classList.toggle('done',box.checked));
+    const done=boxes.filter(b=>b.checked).length,total=boxes.length,pct=total?Math.round(done/total*100):0;
+    saveTasks();
+    document.getElementById('completed').textContent=done;
+    document.getElementById('pending').textContent=total-done;
+    document.getElementById('total').textContent=total;
+    document.getElementById('progressPercent').textContent=pct+'%';
+    document.getElementById('progressRing').style.background=`conic-gradient(#a33fff ${pct*3.6}deg,#302344 ${pct*3.6}deg)`;
+  }
+  function loadTasks(){
+    const saved=localStorage.getItem('smartHubTasks');
+    if(!saved)return;
+    try{
+      const tasks=JSON.parse(saved);
+      if(!Array.isArray(tasks))return;
+      taskList.innerHTML='';
+      tasks.forEach(item=>{
+        const label=document.createElement('label');label.className='task';
+        const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.checked=!!item.checked;
+        const span=document.createElement('span');span.textContent=String(item.text||'');
+        label.append(checkbox,span);taskList.append(label);
+      });
+    }catch(error){localStorage.removeItem('smartHubTasks');}
+  }
+  loadTasks();
+  taskList.addEventListener('change',updateProgress);
+  document.getElementById('addTask').addEventListener('click',()=>{
+    const input=document.getElementById('newTask'),value=input.value.trim();if(!value)return;
+    const label=document.createElement('label');label.className='task';
+    const checkbox=document.createElement('input');checkbox.type='checkbox';
+    const span=document.createElement('span');span.textContent=value;
+    label.append(checkbox,span);taskList.append(label);input.value='';updateProgress();
+  });
+  document.getElementById('newTask').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('addTask').click()});
+  let seconds=25*60,interval=null;
+  const timeEl=document.getElementById('time'),statusEl=document.getElementById('timerStatus'),startBtn=document.getElementById('startTimer');
+  function renderTime(){timeEl.textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
+  startBtn.addEventListener('click',()=>{
+    if(interval){clearInterval(interval);interval=null;startBtn.textContent='Resume ▶';statusEl.textContent='Timer paused';return}
+    startBtn.textContent='Pause Ⅱ';statusEl.textContent='Focus mode: you’ve got this!';
+    interval=setInterval(()=>{seconds--;renderTime();if(seconds<=0){clearInterval(interval);interval=null;startBtn.textContent='Start ▶';statusEl.textContent='Session complete — great work! 🎉';seconds=25*60;renderTime()}},1000);
+  });
+  document.getElementById('resetTimer').addEventListener('click',()=>{clearInterval(interval);interval=null;seconds=25*60;renderTime();startBtn.textContent='Start ▶';statusEl.textContent='25-minute focus session'});
+  document.getElementById('setGoal').addEventListener('click',()=>{
+    const input=document.getElementById('goalInput');if(input.value==='')return;
+    const pct=Math.max(0,Math.min(100,Number(input.value)));
+    document.getElementById('goalPercent').textContent=pct+'%';document.getElementById('goalFill').style.width=pct+'%';
+    localStorage.setItem('smartHubGoal',String(pct));input.value='';
+  });
+  const savedGoal=localStorage.getItem('smartHubGoal');
+  if(savedGoal!==null){
+    const pct=Math.max(0,Math.min(100,Number(savedGoal)));
+    document.getElementById('goalPercent').textContent=pct+'%';
+    document.getElementById('goalFill').style.width=pct+'%';
+  }
+  document.getElementById('search').addEventListener('input',e=>{
+    const q=e.target.value.toLowerCase();
+    taskList.querySelectorAll('.task').forEach(task=>task.style.display=task.textContent.toLowerCase().includes(q)?'flex':'none');
+  });
+  document.querySelectorAll('.nav-link').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('.nav-link').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+    document.getElementById(btn.dataset.target).scrollIntoView({behavior:'smooth'});
+  }));
+  updateProgress();
+</script>
+</body>
+</html>
