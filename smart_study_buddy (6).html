@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173b72">
+<title>Smart Study Buddy</title>
+<style>
+:root{--navy:#173b72;--blue:#2864c5;--pale:#eef4ff;--ink:#18243a;--muted:#68758a;--line:#dce5f2;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{background:linear-gradient(120deg,#173b72,#2864c5);color:white;padding:28px 18px 34px}
+.wrap{max-width:1000px;margin:auto;padding:0 16px}
+.brand{font-size:13px;letter-spacing:1.5px;font-weight:800;opacity:.85}
+h1{font-size:clamp(27px,5vw,40px);line-height:1.1;margin:10px 0 8px}
+header p{margin:0;max-width:620px;color:#e3ecff}
+main{max-width:1000px;margin:-18px auto 40px;padding:0 16px;display:grid;grid-template-columns:1fr 1.2fr;gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 7px 24px #20395d0c}
+h2{font-size:19px;margin:0 0 14px}.sub{color:var(--muted);font-size:13px;margin-top:-8px;margin-bottom:15px}
+label{display:block;font-weight:650;font-size:13px;margin:12px 0 5px}
+input,textarea,select{width:100%;border:1px solid #cbd6e5;border-radius:10px;padding:11px 12px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:92px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:10px;background:var(--blue);color:white;font-weight:750;padding:12px 16px;font:inherit;cursor:pointer}
+button:hover{filter:brightness(.94)}button.secondary{background:var(--pale);color:var(--navy);border:1px solid #d5e2fa}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:15px}
+.stat{background:var(--pale);border-radius:12px;padding:12px}.stat strong{display:block;font-size:22px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+.notice{font-size:13px;color:var(--muted);margin-top:12px}
+#schedule{display:grid;gap:10px}
+.day{border:1px solid var(--line);border-radius:12px;padding:13px}
+.daytop{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:7px}
+.daytop strong{color:var(--navy)}.pill{font-size:11px;background:#edf7f2;color:var(--green);border-radius:20px;padding:4px 8px}
+.task{display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-top:1px solid #edf0f5}
+.task input{width:17px;height:17px;margin-top:3px;accent-color:var(--green)}
+.task.done span{text-decoration:line-through;color:#8994a5}
+.empty{border:1px dashed #bdcbe0;border-radius:12px;padding:22px;text-align:center;color:var(--muted)}
+.progress{height:9px;background:#e8edf5;border-radius:10px;overflow:hidden;margin:9px 0 14px}.progress div{height:100%;background:var(--green);width:0;transition:width .2s}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 28px}
+@media(max-width:760px){main{grid-template-columns:1fr}.grid2{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand">A STUDENT PRODUCTIVITY PROJECT</div>
+<h1>Smart Study Buddy 📚</h1>
+<p>Study smart. Plan better. Achieve more. Turn your syllabus and available time into a practical study plan.</p>
+</div></header>
+<main>
+<section class="card">
+<h2>Create your study plan</h2>
+<p class="sub">Enter your details to build a simple, personalized timetable.</p>
+<form id="planner">
+<label for="student">Your first name (optional)</label>
+<input id="student" placeholder="e.g. Surya" maxlength="30">
+<label for="subjects">Subjects and topics</label>
+<textarea id="subjects" required placeholder="One subject per line. Example:&#10;Biology: Cell structure, Biomolecules&#10;Chemistry: Atomic structure, Periodic table&#10;Physics: Motion, Units and measurements"></textarea>
+<div class="grid2">
+<div><label for="hours">Study hours per day</label><select id="hours"><option value="1">1 hour</option><option value="2" selected>2 hours</option><option value="3">3 hours</option><option value="4">4 hours</option><option value="5">5 hours</option></select></div>
+<div><label for="exam">Exam date</label><input id="exam" type="date" required></div>
+</div>
+<div class="actions"><button type="submit">✨ Generate my timetable</button><button class="secondary" type="button" id="reset">Clear form</button></div>
+</form>
+<p class="notice">Your entries stay in this browser on this device. This demo does not send your information to a server.</p>
+</section>
+<section class="card">
+<h2 id="welcome">Your study dashboard</h2>
+<div class="statrow">
+<div class="stat"><strong id="days">—</strong><span>Days to exam</span></div>
+<div class="stat"><strong id="total">0</strong><span>Study sessions</span></div>
+<div class="stat"><strong id="doneCount">0</strong><span>Completed</span></div>
+</div>
+<div class="progress"><div id="bar"></div></div>
+<div id="schedule"><div class="empty">Your timetable will appear here after you fill in the form.</div></div>
+<div class="actions"><button class="secondary" id="clearPlan" type="button">Reset saved plan</button></div>
+</section>
+</main>
+<footer>Smart Study Buddy · Student-built prototype · Plan consistently, take breaks, and adjust your schedule when needed.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const today=new Date();today.setHours(0,0,0,0);
+$("exam").min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+let plan=[];
+function save(){localStorage.setItem("ssb_plan",JSON.stringify(plan));}
+function updateStats(examDate){
+ const diff=Math.ceil((new Date(examDate+"T00:00:00")-today)/86400000);
+ $("days").textContent=Math.max(0,diff);
+ $("total").textContent=plan.length;
+ const done=plan.filter(x=>x.done).length;
+ $("doneCount").textContent=done;
+ $("bar").style.width=(plan.length?done/plan.length*100:0)+"%";
+}
+function render(examDate){
+ const area=$("schedule");area.innerHTML="";
+ if(!plan.length){area.innerHTML='<div class="empty">No timetable yet. Add your subjects to get started.</div>';updateStats(examDate||"");return;}
+ plan.forEach((item,i)=>{
+  const day=document.createElement("div");day.className="day";
+  const top=document.createElement("div");top.className="daytop";
+  const strong=document.createElement("strong");strong.textContent=item.day;
+  const pill=document.createElement("span");pill.className="pill";pill.textContent=item.tasks.length+" sessions";
+  top.append(strong,pill);day.append(top);
+  item.tasks.forEach((task,j)=>{
+   const label=document.createElement("label");label.className="task"+(task.done?" done":"");
+   const cb=document.createElement("input");cb.type="checkbox";cb.checked=task.done;
+   cb.addEventListener("change",()=>{plan[i].tasks[j].done=cb.checked;save();render(examDate);});
+   const span=document.createElement("span");span.textContent=task.text;
+   label.append(cb,span);day.append(label);
+  });
+  area.append(day);
+ });
+ updateStats(examDate);
+}
+$("planner").addEventListener("submit",e=>{
+ e.preventDefault();
+ const raw=$("subjects").value.trim().split("\n").map(x=>x.trim()).filter(Boolean);
+ const exam=$("exam").value;const hours=Number($("hours").value);
+ if(!raw.length||!exam){alert("Please enter at least one subject/topic and an exam date.");return;}
+ const days=Math.ceil((new Date(exam+"T00:00:00")-today)/86400000);
+ if(days<1){alert("Please choose an exam date at least one day from today.");return;}
+ const topics=[];
+ raw.forEach(line=>{
+  const parts=line.split(":");
+  const subject=parts.length>1?parts.shift().trim(): "General";
+  const rest=parts.join(":");
+  rest.split(",").map(t=>t.trim()).filter(Boolean).forEach(topic=>topics.push({subject,topic}));
+ });
+ if(!topics.length){alert("Please add topics after the subject name.");return;}
+ const sessionsPerDay=hours;const maxSessions=Math.min(days*sessionsPerDay,topics.length);
+ const chosen=topics.slice(0,maxSessions);
+ plan=[];
+ let cursor=0;
+ for(let d=0;d<days&&cursor<chosen.length;d++){
+  const tasks=[];
+  for(let s=0;s<sessionsPerDay&&cursor<chosen.length;s++,cursor++){
+   const t=chosen[cursor];tasks.push({text:t.subject+" — "+t.topic,done:false});
+  }
+  if(tasks.length)plan.push({day:"Day "+(d+1),tasks});
+ }
+ const name=$("student").value.trim();
+ $("welcome").textContent=name?name+"'s study dashboard":"Your study dashboard";
+ localStorage.setItem("ssb_exam",exam);localStorage.setItem("ssb_name",name);save();render(exam);
+ if(topics.length>maxSessions)alert("Your available time fits "+maxSessions+" topics in this first plan. Add more study days or adjust your topic list to cover the rest.");
+});
+$("reset").addEventListener("click",()=>{$("planner").reset();});
+$("clearPlan").addEventListener("click",()=>{
+ if(confirm("Delete the saved timetable from this browser?")){plan=[];localStorage.removeItem("ssb_plan");localStorage.removeItem("ssb_exam");localStorage.removeItem("ssb_name");$("welcome").textContent="Your study dashboard";render("");}
+});
+try{
+ const saved=JSON.parse(localStorage.getItem("ssb_plan")||"[]");
+ const exam=localStorage.getItem("ssb_exam")||"";
+ if(saved.length){plan=saved;$("exam").value=exam;$("student").value=localStorage.getItem("ssb_name")||"";$("welcome").textContent=$("student").value?$("student").value+"'s study dashboard":"Your study dashboard";render(exam);}
+}catch(e){plan=[];}
+</script>
+</body></html>
